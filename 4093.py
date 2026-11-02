@@ -26,7 +26,7 @@ class Solution:
             reverse_num, weight = 0, 1
             for c in num_list:
                 reverse_num += weight*int(c)
-                weight *= 10
+                weight *= 1
             diff.append(reverse_num - n)
         diff.sort(reverse=True)
 
