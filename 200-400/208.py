@@ -73,6 +73,67 @@ class Trie:
         return i==len(prefix)
 
 
+
+# hashnode version
+class Trie:
+    class Node:
+        def __init__(self, c=''):
+            self.c = c
+            self.nodes = {}
+            self.is_end = False
+
+    def __init__(self):
+        self.root = self.Node()
+
+    def insert(self, word: str) -> None:
+        cur = self.root
+        i = 0
+        while cur and i < len(word):
+            if word[i] in cur.nodes:
+                cur = cur.nodes[word[i]]
+                i += 1
+            else:
+                for j in range(i, len(word)):
+                    cur.nodes[word[j]] = self.Node(word[j])
+                    cur = cur.nodes[word[j]]
+                cur.is_end = True
+                break
+        if i==len(word):
+            cur.is_end = True
+
+    def search(self, word: str) -> bool:
+        cur = self.root
+        i = 0
+        while cur and i < len(word):
+            c = word[i]
+            if c in cur.nodes:
+                cur = cur.nodes[c]
+                i += 1
+            else:
+                return False
+
+        return i == len(word) and cur.is_end
+
+    def startsWith(self, prefix: str) -> bool:
+        cur = self.root
+        i = 0
+        while cur and i < len(prefix):
+            c = prefix[i]
+            if c in cur.nodes:
+                cur = cur.nodes[c]
+                i += 1
+            else:
+                return False
+
+        return i == len(prefix)
+
+
+# Your Trie object will be instantiated and called as such:
+# obj = Trie()
+# obj.insert(word)
+# param_2 = obj.search(word)
+# param_3 = obj.startsWith(prefix)
+
 # Your Trie object will be instantiated and called as such:
 # obj = Trie()
 # obj.insert(word)
