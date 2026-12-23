@@ -21,28 +21,26 @@ from collections import Counter
 
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
-        count_t = Counter(t)
-        total = len(count_t)
+        tCnt = Counter(t)
+        vCnt = 0
+        win = defaultdict(int)
+        i, j = 0, 0
+        res = ''
+        while j < len(s):
+            win[s[j]] += 1
+            if win[s[j]]==tCnt[s[j]]:
+                vCnt+=1
+            while vCnt==tCnt:
+                res = s[i:j+1] if res=='' or len(res)>j-i+1 else res
+                win[s[i]]-=1
+                if win[s[i]]+1 == tCnt[s[i]]:
+                    vCnt-=1
+                i+=1
+            j+=1
+        return res
 
-        l, r = 0, 0
-        left, right, valid = 0, float('inf'), 0
-        window_count = Counter()
-        # [l, r)
-        while r < len(s) or valid==total:
-            if valid < total:
-                window_count[s[r]]+=1
-                if window_count[s[r]] == count_t[s[r]]: valid+=1
-                r+=1
-            else: #[l, r)
-                if r-l < right-left: right, left = r, l
-                window_count[s[l]]-=1
-                if window_count[s[l]] == count_t[s[l]]-1: valid-=1
-                l+=1
-        if right == float('inf'): return ""
 
-        return s[left: right]
+
+
 
 print(Solution().minWindow("ADOBECODEBANC", "ABC"))
-
-
-
